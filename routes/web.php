@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ShipmentController as AdminShipmentController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Http\Request;
@@ -33,6 +34,11 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function (): void {
         Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+
+        Route::get('/shipments', [AdminShipmentController::class, 'index'])->name('shipments.index');
+        Route::get('/shipments/{shipment}', [AdminShipmentController::class, 'show'])->name('shipments.show');
+        Route::patch('/shipments/{shipment}/status', [AdminShipmentController::class, 'updateStatus'])->name('shipments.update-status');
+        Route::patch('/shipments/{shipment}/courier', [AdminShipmentController::class, 'assignCourier'])->name('shipments.assign-courier');
     });
 
 Route::middleware(['auth', 'role:customer'])
