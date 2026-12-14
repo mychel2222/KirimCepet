@@ -843,3 +843,144 @@ a {
         grid-template-columns: 1fr 1fr;
     }
 }
+
+/* Dashboard & Reporting Widgets */
+.kc-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .kc-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .kc-kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.kc-kpi-card {
+    background-color: var(--kc-white);
+    border: 1px solid var(--kc-border);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.08);
+}
+
+.kc-kpi-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--kc-text-muted);
+}
+
+.kc-kpi-value {
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--kc-text);
+    margin-top: 0.35rem;
+}
+
+.kc-kpi-value--orange {
+    color: var(--kc-orange);
+}
+
+.kc-kpi-sub {
+    font-size: 0.75rem;
+    color: var(--kc-text-muted);
+    margin-top: 0.25rem;
+}
+
+.kc-status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .kc-status-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.kc-status-tile {
+    background-color: var(--kc-white);
+    border: 1px solid var(--kc-border);
+    border-radius: 0.875rem;
+    padding: 1rem;
+}
+
+.kc-status-tile--dark {
+    background-color: var(--kc-dark);
+    border-color: var(--kc-dark);
+    color: var(--kc-white);
+}
+
+.kc-status-tile-count {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 0.35rem;
+}
+
+.kc-period-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .kc-period-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.kc-period-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kc-period-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #475569;
+    background-color: var(--kc-bg);
+    border: 1px solid var(--kc-border);
+    transition: all 0.15s ease;
+}
+
+.kc-period-tab:hover {
+    background-color: var(--kc-bg-subtle);
+    color: var(--kc-text);
+}
+
+.kc-period-tab--active {
+    background-color: var(--kc-orange-soft);
+    border-color: #FDBA74;
+    color: var(--kc-orange);
+}
+
+.kc-custom-range-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.kc-input--date {
+    width: auto;
+    height: 2.375rem;
+    padding: 0.375rem 0.6875rem;
+}
