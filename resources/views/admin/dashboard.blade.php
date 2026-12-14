@@ -11,10 +11,15 @@
             </p>
         </div>
 
-        <a href="{{ route('admin.shipments.index') }}" class="kc-btn kc-btn--orange">
-            <span>Buka Manajemen Pengiriman</span>
-            <span aria-hidden="true">&rarr;</span>
-        </a>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="{{ route('admin.shipments.index') }}" class="kc-btn kc-btn--orange">
+                <span>Buka Manajemen Pengiriman</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="{{ route('admin.couriers.index') }}" class="kc-btn kc-btn--outline">
+                <span>Manajemen Kurir</span>
+            </a>
+        </div>
     </div>
 
     <section class="kc-card">
