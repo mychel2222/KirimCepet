@@ -778,3 +778,68 @@ a {
         grid-template-columns: 1fr 1fr;
     }
 }
+
+/* Courier Status Badges & Actions */
+.kc-courier-badge--tersedia {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.kc-courier-badge--dijalan {
+    background-color: var(--kc-orange-soft);
+    color: var(--kc-orange);
+}
+
+.kc-courier-badge--nonaktif {
+    background-color: var(--kc-bg-subtle);
+    color: #64748B;
+}
+
+.kc-inline-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.kc-select--compact {
+    height: 2.125rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    width: auto;
+    min-width: 118px;
+}
+
+.kc-btn--sm {
+    height: 2.125rem;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+    border-radius: 0.5625rem;
+}
+
+.kc-btn--danger-outline {
+    background-color: var(--kc-white);
+    border-color: var(--kc-danger-border);
+    color: var(--kc-danger);
+}
+
+.kc-btn--danger-outline:hover {
+    background-color: var(--kc-danger-bg);
+}
+
+.kc-form-card {
+    max-width: 680px;
+}
+
+.kc-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .kc-form-grid--two {
+        grid-template-columns: 1fr 1fr;
+    }
+}

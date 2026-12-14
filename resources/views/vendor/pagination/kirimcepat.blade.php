@@ -1,7 +1,7 @@
 @if ($paginator->hasPages())
     <nav class="kc-pagination-bar" role="navigation" aria-label="Navigasi halaman">
         <div>
-            Menampilkan {{ $paginator->firstItem() ?? 0 }}&ndash;{{ $paginator->lastItem() ?? 0 }} dari {{ $paginator->total() }} pengiriman
+            Menampilkan {{ $paginator->firstItem() ?? 0 }}&ndash;{{ $paginator->lastItem() ?? 0 }} dari {{ $paginator->total() }} data
         </div>
 
         <div class="kc-pagination-links">

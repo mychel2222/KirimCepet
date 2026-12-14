@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CourierController as AdminCourierController;
 use App\Http\Controllers\Admin\ShipmentController as AdminShipmentController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -39,6 +40,14 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/shipments/{shipment}', [AdminShipmentController::class, 'show'])->name('shipments.show');
         Route::patch('/shipments/{shipment}/status', [AdminShipmentController::class, 'updateStatus'])->name('shipments.update-status');
         Route::patch('/shipments/{shipment}/courier', [AdminShipmentController::class, 'assignCourier'])->name('shipments.assign-courier');
+
+        Route::get('/couriers', [AdminCourierController::class, 'index'])->name('couriers.index');
+        Route::get('/couriers/create', [AdminCourierController::class, 'create'])->name('couriers.create');
+        Route::post('/couriers', [AdminCourierController::class, 'store'])->name('couriers.store');
+        Route::get('/couriers/{courier}/edit', [AdminCourierController::class, 'edit'])->name('couriers.edit');
+        Route::put('/couriers/{courier}', [AdminCourierController::class, 'update'])->name('couriers.update');
+        Route::patch('/couriers/{courier}/status', [AdminCourierController::class, 'updateStatus'])->name('couriers.update-status');
+        Route::delete('/couriers/{courier}', [AdminCourierController::class, 'destroy'])->name('couriers.destroy');
     });
 
 Route::middleware(['auth', 'role:customer'])
