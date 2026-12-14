@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\CourierController as AdminCourierController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\ShipmentController as AdminShipmentController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -34,7 +36,10 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function (): void {
-        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
+
+        Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export', [AdminReportController::class, 'export'])->name('reports.export');
 
         Route::get('/shipments', [AdminShipmentController::class, 'index'])->name('shipments.index');
         Route::get('/shipments/{shipment}', [AdminShipmentController::class, 'show'])->name('shipments.show');
