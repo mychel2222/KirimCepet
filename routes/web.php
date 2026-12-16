@@ -8,12 +8,46 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\ShipmentController as CustomerShipmentController;
+use App\Models\Shipment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+Route::get('/cek-resi', function (Request $request) {
+    $trackingNumber = trim((string) $request->query('tracking_number', ''));
+
+    if ($trackingNumber === '') {
+        return response()->json(['found' => false]);
+    }
+
+    try {
+        $shipment = Shipment::query()
+            ->with('logs')
+            ->where('tracking_number', $trackingNumber)
+            ->first();
+    } catch (\Throwable) {
+        return response()->json(['found' => false]);
+    }
+
+    if (! $shipment) {
+        return response()->json(['found' => false]);
+    }
+
+    $latestLog = $shipment->logs->last();
+
+    return response()->json([
+        'found' => true,
+        'tracking_number' => $shipment->tracking_number,
+        'status' => $shipment->status,
+        'sender_city' => $shipment->sender_city,
+        'recipient_city' => $shipment->recipient_city,
+        'service_type' => $shipment->service_type,
+        'latest_description' => $latestLog?->description ?? 'Status terakhir: '.$shipment->status,
+    ]);
+})->name('tracking.lookup');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
