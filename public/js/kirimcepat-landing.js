@@ -189,8 +189,8 @@
             service: 'Same Day',
             note: 'Paket sedang dalam proses pengantaran menuju alamat penerima.'
         },
-        KC240520189302: {
-            tracking_number: 'KC240520189302',
+        KC240520118902: {
+            tracking_number: 'KC240520118902',
             status_label: 'Diproses',
             badge_class: 'kc-status-badge--process',
             route: 'Sidoarjo → Kediri',
