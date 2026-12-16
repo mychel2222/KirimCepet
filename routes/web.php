@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\ShipmentController as AdminShipmentController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Customer\CreateShipmentController as CustomerCreateShipmentController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\ShipmentController as CustomerShipmentController;
 use App\Http\Controllers\TrackingController;
@@ -106,4 +107,6 @@ Route::middleware(['auth', 'role:customer'])
     ->group(function (): void {
         Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
         Route::post('/shipments', [CustomerShipmentController::class, 'store'])->name('shipments.store');
+        Route::get('/pengiriman/buat', [CustomerCreateShipmentController::class, 'create'])->name('pengiriman.create');
+        Route::post('/pengiriman/buat', [CustomerCreateShipmentController::class, 'store'])->name('pengiriman.store');
     });
