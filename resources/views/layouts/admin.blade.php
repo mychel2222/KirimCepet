@@ -8,9 +8,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/kirimcepat-admin.css') }}">
+    @stack('styles')
 </head>
 <body>
 <div class="kc-admin-shell">
@@ -23,17 +24,17 @@
             </div>
 
             <div>
-                <div class="kc-sidebar-label">Area Admin</div>
+                <div class="kc-sidebar-label">AREA ADMIN</div>
                 <nav class="kc-nav" aria-label="Menu Admin">
                     <a
                         href="{{ route('admin.dashboard') }}"
                         class="kc-nav-link {{ request()->routeIs('admin.dashboard') ? 'kc-nav-link--active' : '' }}"
                     >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1.2"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.2"/>
                         </svg>
                         <span>Dashboard</span>
                     </a>
@@ -42,54 +43,59 @@
                         href="{{ route('admin.shipments.index') }}"
                         class="kc-nav-link {{ request()->routeIs('admin.shipments.*') ? 'kc-nav-link--active' : '' }}"
                     >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
                         </svg>
                         <span>Semua pengiriman</span>
-                    </a>
-
-                    <a
-                        href="{{ route('admin.couriers.index') }}"
-                        class="kc-nav-link {{ request()->routeIs('admin.couriers.*') ? 'kc-nav-link--active' : '' }}"
-                    >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                        <span>Manajemen kurir</span>
                     </a>
 
                     <a
                         href="{{ route('admin.reports.index') }}"
                         class="kc-nav-link {{ request()->routeIs('admin.reports.*') ? 'kc-nav-link--active' : '' }}"
                     >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="18" y1="20" x2="18" y2="10"/>
-                            <line x1="12" y1="20" x2="12" y2="4"/>
-                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15.5 14"/>
                         </svg>
                         <span>Laporan</span>
                     </a>
+
+                    <a
+                        href="{{ route('admin.couriers.index') }}"
+                        class="kc-nav-link {{ request()->routeIs('admin.couriers.*') ? 'kc-nav-link--active' : '' }}"
+                    >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7.5"/>
+                            <line x1="20" y1="20" x2="16.4" y2="16.4"/>
+                        </svg>
+                        <span>Manajemen kurir</span>
+                    </a>
                 </nav>
+            </div>
+
+            <div class="kc-sidebar-card">
+                <svg class="kc-sidebar-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M9.5 9.4a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.7"/>
+                    <circle cx="12" cy="17.2" r="0.6" fill="currentColor"/>
+                </svg>
+                <div class="kc-sidebar-card-title">Pusat operasional</div>
+                <p class="kc-sidebar-card-text">
+                    Pantau seluruh pengiriman di Jawa Timur.
+                </p>
+                <a href="{{ route('admin.reports.index') }}" class="kc-sidebar-card-link">
+                    <span>Panduan admin</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
             </div>
         </div>
 
         <div>
-            <div class="kc-sidebar-card">
-                <div class="kc-sidebar-card-title">Pusat operasional</div>
-                <p class="kc-sidebar-card-text">
-                    Pantau seluruh pengiriman di Jawa Timur, perbarui status, dan tugaskan kurir.
-                </p>
-            </div>
-
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="kc-logout-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                         <polyline points="16 17 21 12 16 7"/>
                         <line x1="21" y1="12" x2="9" y2="12"/>
@@ -124,6 +130,14 @@
 
             <div class="kc-topbar-right">
                 <span class="kc-region-pill">Jawa Timur</span>
+
+                <a href="{{ route('admin.shipments.index') }}" class="kc-bell-btn" aria-label="Notifikasi pengiriman">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                </a>
+
                 <div class="kc-admin-user">
                     <div class="kc-admin-name">{{ auth()->user()->name }}</div>
                     <div class="kc-admin-role">Administrator</div>
@@ -153,5 +167,6 @@
         </footer>
     </div>
 </div>
+@stack('scripts')
 </body>
 </html>
