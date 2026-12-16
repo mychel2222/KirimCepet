@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\ShipmentController as CustomerShipmentController;
+use App\Http\Controllers\TrackingController;
 use App\Models\Shipment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -28,7 +29,7 @@ Route::get('/cek-resi', function (Request $request) {
             ->with('logs')
             ->where('tracking_number', $trackingNumber)
             ->first();
-    } catch (\Throwable) {
+    } catch (Throwable) {
         return response()->json(['found' => false]);
     }
 
@@ -48,6 +49,14 @@ Route::get('/cek-resi', function (Request $request) {
         'latest_description' => $latestLog?->description ?? 'Status terakhir: '.$shipment->status,
     ]);
 })->name('tracking.lookup');
+
+Route::prefix('lacak')->name('tracking.')->group(function (): void {
+    Route::get('/', [TrackingController::class, 'index'])
+        ->name('index');
+
+    Route::get('/cari', [TrackingController::class, 'search'])
+        ->name('search');
+});
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
