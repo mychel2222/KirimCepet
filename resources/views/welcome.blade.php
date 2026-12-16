@@ -535,7 +535,7 @@
                                 <span class="kc-status-badge kc-status-badge--process">Diproses</span>
                             </div>
                             <div class="kc-shipment-row">
-                                <span class="kc-shipment-code">KC240520189302</span>
+                                <span class="kc-shipment-code">KC240520118902</span>
                                 <span class="kc-status-badge kc-status-badge--process">Diproses</span>
                             </div>
                             <div class="kc-shipment-row">
