@@ -1,5 +1,6 @@
 services:
   app:
+    image: jonathanrionaldo/kirimcepat:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -20,7 +21,7 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/up"]
       interval: 15s
       timeout: 5s
       retries: 3
