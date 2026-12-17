@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = 'jonathanrionaldo/kirimcepat'
+        IMAGE_NAME = 'jonathanrionaldo/kirimcepet'
         REGISTRY_CREDENTIALS = 'dockerhub-credentials'
     }
 
