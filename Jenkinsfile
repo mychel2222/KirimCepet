@@ -55,12 +55,12 @@ pipeline {
                                 echo APP_ENV=production
                                 echo APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
                                 echo APP_DEBUG=false
-                                echo DB_CONNECTION=mysql
-                                echo DB_HOST=db
-                                echo DB_PORT=3306
-                                echo DB_DATABASE=kirimcepet
-                                echo DB_USERNAME=root
-                                echo DB_PASSWORD=rootpassword
+                                echo DB_CONNECTION=pgsql
+                                echo DB_HOST=database
+                                echo DB_PORT=5432
+                                echo DB_DATABASE=kirimcepat_db
+                                echo DB_USERNAME=kirimcepat_user
+                                echo DB_PASSWORD=
                             ) > .env
                         )
                     )
@@ -75,7 +75,7 @@ pipeline {
                 branch 'main'
             }
             steps {
-                bat 'ping -n 16 127.0.0.1 >nul && curl -fsS http://localhost:8000/up'
+                bat 'ping -n 16 127.0.0.1 >nul && curl -fsS http://localhost:8000/health'
             }
         }
     }
