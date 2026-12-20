@@ -34,6 +34,6 @@ EXPOSE 8000
 
 # Healthcheck langsung di level image/container
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
-    CMD curl -f http://localhost:8000/up || exit 1
+    CMD curl -f http://localhost:8000/health || exit 1
 
 CMD sh -c "[ -f .env ] || cp .env.example .env && php artisan key:generate --force && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"
